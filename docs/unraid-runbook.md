@@ -80,7 +80,7 @@ The release workflow publishes multi-arch (`linux/amd64` + `linux/arm64`)
 images on every push to `main` and every semver tag.
 
 ```sh
-docker pull ghcr.io/macdonaldr93/sn2md-worker:latest
+docker pull ghcr.io/rymacs/sn2md-worker:latest
 ```
 
 For production, prefer a pinned tag (`:v0.1.0` or `:sha-abc1234`) over
@@ -94,7 +94,7 @@ Unraid's Docker tab → Add Container. Fill in:
 | Field          | Value                                                          |
 | -------------- | -------------------------------------------------------------- |
 | Name           | `sn2md-worker`                                                 |
-| Repository     | `ghcr.io/macdonaldr93/sn2md-worker:latest` (or the pinned tag) |
+| Repository     | `ghcr.io/rymacs/sn2md-worker:latest` (or the pinned tag) |
 | Network Type   | `Bridge`                                                       |
 | Console shell  | `bash`                                                         |
 | Restart Policy | `unless-stopped`                                               |
@@ -214,7 +214,7 @@ on every push to `main` and every semver tag, multi-arch
 (`linux/amd64` + `linux/arm64`):
 
 ```sh
-docker pull ghcr.io/macdonaldr93/sn2md-worker/obsidian-sync:latest
+docker pull ghcr.io/rymacs/sn2md-worker/obsidian-sync:latest
 ```
 
 Same tag / rollback story as sn2md-worker (§1.4, §7) — prefer a pinned
@@ -247,7 +247,7 @@ Docker tab → Add Container:
 | Field          | Value                                                                      |
 | -------------- | -------------------------------------------------------------------------- |
 | Name           | `obsidian-sync`                                                            |
-| Repository     | `ghcr.io/macdonaldr93/sn2md-worker/obsidian-sync:latest` (or a pinned tag) |
+| Repository     | `ghcr.io/rymacs/sn2md-worker/obsidian-sync:latest` (or a pinned tag) |
 | Network Type   | `Bridge`                                                                   |
 | Restart Policy | `unless-stopped`                                                           |
 
@@ -376,7 +376,7 @@ tar -czf /mnt/user/backups/sn2md-worker-$(date -u +%Y%m%dT%H%M%SZ).tgz \
   -C /mnt/user/appdata/sn2md-worker data
 
 # 3. Pull and restart.
-docker pull ghcr.io/macdonaldr93/sn2md-worker:latest
+docker pull ghcr.io/rymacs/sn2md-worker:latest
 docker stop sn2md-worker && docker rm sn2md-worker
 # ...then click Apply on the Unraid template, which recreates the
 # container from the updated image with the same volumes/env.
@@ -463,7 +463,7 @@ docker inspect sn2md-worker --format '{{.Config.Image}} @ {{index .RepoDigests 0
 docker stop sn2md-worker && docker rm sn2md-worker
 
 # 3. Point the Unraid template's Repository field at the previous known-good
-#    tag (e.g. `ghcr.io/macdonaldr93/sn2md-worker:v0.1.0` or the sha- tag
+#    tag (e.g. `ghcr.io/rymacs/sn2md-worker:v0.1.0` or the sha- tag
 #    you noted before the upgrade). Click Apply.
 
 # 4. Confirm the boot sequence in §1.7. `drive_client_ready` +

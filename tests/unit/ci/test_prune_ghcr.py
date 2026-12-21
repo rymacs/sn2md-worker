@@ -181,9 +181,9 @@ class TestWhenPruningPackageVersions:
 
         # WHEN
         outcome = prune_package_versions(
-            owner="macdonaldr93",
+            owner="rymacs",
             package="sn2md-worker",
-            image="ghcr.io/macdonaldr93/sn2md-worker",
+            image="ghcr.io/rymacs/sn2md-worker",
             keep_releases=5,
             list_versions=lambda _o, _p: [kept, child, stale],
             inspect_manifest=lambda _img, _d: ["sha256:child"],
@@ -206,9 +206,9 @@ class TestWhenPruningPackageVersions:
 
         # WHEN
         outcome = prune_package_versions(
-            owner="macdonaldr93",
+            owner="rymacs",
             package="sn2md-worker",
-            image="ghcr.io/macdonaldr93/sn2md-worker",
+            image="ghcr.io/rymacs/sn2md-worker",
             list_versions=fail_list,
             inspect_manifest=lambda _i, _d: [],
             delete_version=delete_mock,
@@ -230,9 +230,9 @@ class TestWhenPruningPackageVersions:
 
         # WHEN
         outcome = prune_package_versions(
-            owner="macdonaldr93",
+            owner="rymacs",
             package="sn2md-worker",
-            image="ghcr.io/macdonaldr93/sn2md-worker",
+            image="ghcr.io/rymacs/sn2md-worker",
             list_versions=lambda _o, _p: [kept, untagged],
             inspect_manifest=fail_inspect,
             delete_version=delete_mock,
@@ -262,9 +262,9 @@ class TestWhenPruningPackageVersions:
 
         # WHEN
         outcome = prune_package_versions(
-            owner="macdonaldr93",
+            owner="rymacs",
             package="sn2md-worker",
-            image="ghcr.io/macdonaldr93/sn2md-worker",
+            image="ghcr.io/rymacs/sn2md-worker",
             list_versions=lambda _o, _p: [kept, stale1, stale2],
             inspect_manifest=lambda _i, _d: [],
             delete_version=fail_delete,
@@ -290,11 +290,11 @@ class TestWhenRunningCliMain:
         rc = main(
             [
                 "--owner",
-                "macdonaldr93",
+                "rymacs",
                 "--package",
                 "sn2md-worker/obsidian-sync",
                 "--image",
-                "ghcr.io/macdonaldr93/sn2md-worker/obsidian-sync",
+                "ghcr.io/rymacs/sn2md-worker/obsidian-sync",
                 "--keep-releases",
                 "3",
             ]
@@ -303,8 +303,8 @@ class TestWhenRunningCliMain:
         # THEN
         assert rc == 0
         assert captured == {
-            "owner": "macdonaldr93",
+            "owner": "rymacs",
             "package": "sn2md-worker/obsidian-sync",
-            "image": "ghcr.io/macdonaldr93/sn2md-worker/obsidian-sync",
+            "image": "ghcr.io/rymacs/sn2md-worker/obsidian-sync",
             "keep_releases": 3,
         }

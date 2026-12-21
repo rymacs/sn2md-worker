@@ -1,6 +1,6 @@
 # sn2md-worker
 
-[![CI](https://github.com/macdonaldr93/sn2md-worker/actions/workflows/ci.yml/badge.svg)](https://github.com/macdonaldr93/sn2md-worker/actions/workflows/ci.yml)
+[![CI](https://github.com/rymacs/sn2md-worker/actions/workflows/ci.yml/badge.svg)](https://github.com/rymacs/sn2md-worker/actions/workflows/ci.yml)
 
 Watches a Google Drive folder for Supernote `.note` files, transcribes
 each page with Gemini, and writes the results into an Obsidian
@@ -52,7 +52,7 @@ page re-transcribes.
 ### Clone, install, run the tests
 
 ```sh
-git clone https://github.com/macdonaldr93/sn2md-worker.git
+git clone https://github.com/rymacs/sn2md-worker.git
 cd sn2md-worker
 
 uv sync                        # installs deps + the local package into .venv
@@ -146,8 +146,8 @@ Two multi-arch (`linux/amd64` + `linux/arm64`) images are published to
 GHCR on every push to `main` and every `v*` tag:
 
 ```sh
-docker pull ghcr.io/macdonaldr93/sn2md-worker:latest
-docker pull ghcr.io/macdonaldr93/sn2md-worker/obsidian-sync:latest   # optional companion, see runbook §2
+docker pull ghcr.io/rymacs/sn2md-worker:latest
+docker pull ghcr.io/rymacs/sn2md-worker/obsidian-sync:latest   # optional companion, see runbook §2
 ```
 
 For your compose or Unraid template, point `image:` at these tags and
