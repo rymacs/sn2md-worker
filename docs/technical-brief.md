@@ -594,8 +594,8 @@ pipefail` instead of swallowed — a read-only mount or full disk
 - [`.env.example`](../.env.example) — required env vars and
   linuxserver-style knobs.
 
-**Published images**: `ghcr.io/macdonaldr93/sn2md-worker:latest` and
-`ghcr.io/macdonaldr93/sn2md-worker/obsidian-sync:latest` (also
+**Published images**: `ghcr.io/rymacs/sn2md-worker:latest` and
+`ghcr.io/rymacs/sn2md-worker/obsidian-sync:latest` (also
 `sha-<short>` and semver tags). Multi-arch: `linux/amd64` +
 `linux/arm64`. Both built by `.github/workflows/release.yml` on push
 to main and semver tags.
